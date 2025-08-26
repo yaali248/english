@@ -1,0 +1,3723 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>اختبار اللغة الإنجليزية  </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #4ca1af;
+            --accent: #ff6b6b;
+            --light: #f5f7fa;
+            --dark: #333;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            color: var(--dark);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border-radius: 15px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        header::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 60%);
+            transform: rotate(30deg);
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+        }
+        
+        .header-subtitle {
+            font-size: 1.2rem;
+            margin-bottom: 10px;
+            position: relative;
+        }
+        
+        .intro {
+            background-color: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .intro::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 5px;
+            background: linear-gradient(90deg, var(--primary), var(--secondary));
+            border-radius: 0 0 15px 15px;
+        }
+        
+        .intro p {
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            line-height: 1.8;
+        }
+        
+        .btn {
+            display: inline-block;
+            padding: 15px 40px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+            transition: 0.5s;
+        }
+        
+        .btn:hover::before {
+            left: 100%;
+        }
+        
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+        }
+        
+        .quiz-container {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            padding: 30px;
+            margin-bottom: 30px;
+            display: none;
+            position: relative;
+        }
+        
+        .timer-container {
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            background: var(--accent);
+            color: white;
+            padding: 10px 15px;
+            border-radius: 50px;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .timer-container i {
+            margin-right: 5px;
+        }
+        
+        .timer {
+            font-size: 1.2rem;
+        }
+        
+        .question {
+            font-size: 1.4rem;
+            margin-bottom: 25px;
+            font-weight: 600;
+            color: var(--primary);
+            line-height: 1.5;
+            margin-top: 20px;
+        }
+        
+        .question-number {
+            color: var(--secondary);
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .options {
+            margin-bottom: 25px;
+        }
+        
+        .option {
+            display: flex;
+            align-items: center;
+            padding: 15px 20px;
+            margin-bottom: 15px;
+            background-color: var(--light);
+            border: 2px solid #e9ecef;
+            border-radius: 10px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+        }
+        
+        .option:hover {
+            background-color: #e9ecef;
+            transform: translateX(5px);
+        }
+        
+        .option.selected {
+            background-color: #d1ecf1;
+            border-color: var(--secondary);
+            color: var(--primary);
+            font-weight: 600;
+        }
+        
+        .option-letter {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 30px;
+            height: 30px;
+            background-color: var(--primary);
+            color: white;
+            border-radius: 50%;
+            margin-right: 15px;
+            font-weight: bold;
+        }
+        
+        .navigation {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 30px;
+        }
+        
+        .progress-container {
+            margin-bottom: 25px;
+        }
+        
+        .progress-info {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 10px;
+            font-weight: 500;
+        }
+        
+        .progress-bar {
+            height: 12px;
+            background-color: #e9ecef;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .progress {
+            height: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            width: 0%;
+            transition: width 0.5s ease;
+            border-radius: 10px;
+        }
+        
+        .results {
+            background-color: white;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.08);
+            padding: 40px;
+            text-align: center;
+            display: none;
+        }
+        
+        .score-circle {
+            width: 180px;
+            height: 180px;
+            border-radius: 50%;
+            background: conic-gradient(var(--secondary) 0%, var(--primary) 0%);
+            margin: 0 auto 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            box-shadow: 0 0 30px rgba(76, 161, 175, 0.3);
+        }
+        
+        .score-circle::before {
+            content: '';
+            position: absolute;
+            width: 150px;
+            height: 150px;
+            background-color: white;
+            border-radius: 50%;
+        }
+        
+        .score-text {
+            position: relative;
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        
+        .feedback {
+            margin-top: 20px;
+            font-size: 1.2rem;
+            color: #6c757d;
+            line-height: 1.6;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .level {
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-top: 15px;
+            color: var(--primary);
+        }
+        
+        .btn-restart {
+            margin-top: 30px;
+        }
+        
+        .time-up-message {
+            background-color: var(--accent);
+            color: white;
+            padding: 15px;
+            border-radius: 10px;
+            margin-top: 20px;
+            text-align: center;
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+            
+            .question {
+                font-size: 1.2rem;
+            }
+            
+            .option {
+                padding: 12px 15px;
+            }
+            
+            .navigation {
+                flex-direction: column;
+                gap: 15px;
+            }
+            
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+            
+            .timer-container {
+                position: relative;
+                top: 0;
+                left: 0;
+                margin-bottom: 20px;
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>اختبار مستوى اللغة الإنجليزية</h1>
+            <p class="header-subtitle"> </p>
+        </header>
+        
+        <div class="intro" id="intro">
+            <p>مرحباً بك في اختبار مستوى اللغة الإنجليزية</p>
+            <p>سيتم اختيار 25 سؤالًا عشوائيًا </p>
+            <p>لديك 100 ثانية للإجابة على جميع الأسئلة</p>
+            <p>انقر على الزر أدناه لبدء الاختبار</p>
+            
+            <button class="btn" id="start-btn">
+                ابدأ الاختبار الآن <i class="fas fa-arrow-left"></i>
+            </button>
+        </div>
+        
+        <div class="quiz-container" id="quiz-container">
+            <div class="timer-container">
+                <i class="fas fa-clock"></i>
+                <span class="timer" id="timer">100</span>
+                <span>ثانية</span>
+            </div>
+            
+            <div class="progress-container">
+                <div class="progress-info">
+                    <span id="progress-text">السؤال 1 من 25</span>
+                    <span id="percent-text">0%</span>
+                </div>
+                <div class="progress-bar">
+                    <div class="progress" id="progress"></div>
+                </div>
+            </div>
+            
+            <div class="question-number">السؤال <span id="current-question">1</span></div>
+            <div class="question" id="question"></div>
+            <div class="options" id="options"></div>
+            
+            <div class="navigation">
+                <button class="btn" id="prev-btn">
+                    <i class="fas fa-arrow-right"></i> السابق
+                </button>
+                <button class="btn" id="next-btn">
+                    التالي <i class="fas fa-arrow-left"></i>
+                </button>
+                <button class="btn" id="submit-btn" style="display: none;">
+                    تسليم الإجابات <i class="fas fa-paper-plane"></i>
+                </button>
+            </div>
+            
+            <div class="time-up-message" id="time-up-message">
+                <h3>انتهى الوقت!</h3>
+                <p>سيتم تقديم إجاباتك تلقائياً</p>
+            </div>
+        </div>
+        
+        <div class="results" id="results">
+            <h2>نتيجة اختبارك</h2>
+            <div class="score-circle">
+                <div class="score-text" id="score-text">0</div>
+            </div>
+            <div class="level" id="level"></div>
+            <div class="feedback" id="feedback"></div>
+            
+            <button class="btn btn-restart" id="restart-btn">
+                <i class="fas fa-redo"></i> اعادة الاختبار
+            </button>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // عناصر DOM
+            const introElement = document.getElementById('intro');
+            const quizContainer = document.getElementById('quiz-container');
+            const resultsElement = document.getElementById('results');
+            const startBtn = document.getElementById('start-btn');
+            const prevBtn = document.getElementById('prev-btn');
+            const nextBtn = document.getElementById('next-btn');
+            const submitBtn = document.getElementById('submit-btn');
+            const restartBtn = document.getElementById('restart-btn');
+            const questionElement = document.getElementById('question');
+            const optionsElement = document.getElementById('options');
+            const progressElement = document.getElementById('progress');
+            const progressTextElement = document.getElementById('progress-text');
+            const percentTextElement = document.getElementById('percent-text');
+            const currentQuestionElement = document.getElementById('current-question');
+            const scoreTextElement = document.getElementById('score-text');
+            const levelElement = document.getElementById('level');
+            const feedbackElement = document.getElementById('feedback');
+            const timerElement = document.getElementById('timer');
+            const timeUpMessage = document.getElementById('time-up-message');
+            
+            // بنك الأسئلة (200 سؤال)
+            const questionBank = [
+                {
+                    question: "Choose the correct sentence:",
+                    options: ["She don't like coffee.", "She doesn't like coffee.", "She isn't like coffee.", "She not like coffee."],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'happy'?",
+                    options: ["Sad", "Angry", "Joyful", "Tired"],
+                    answer: 2
+                },
+                {
+                    question: "Which sentence is in the past perfect tense?",
+                    options: ["I have finished my work.", "I had finished my work before she arrived.", "I finished my work.", "I was finishing my work."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word to complete the sentence: I'm looking forward _____ you soon.",
+                    options: ["to see", "seeing", "to seeing", "see"],
+                    answer: 2
+                },
+                {
+                    question: "What is the opposite of 'generous'?",
+                    options: ["Kind", "Stingy", "Friendly", "Polite"],
+                    answer: 1
+                },
+                {
+                    question: "Which of these is a compound noun?",
+                    options: ["Swimming", "Football", "Beautiful", "Happiness"],
+                    answer: 1
+                },
+                {
+                    question: "Select the correct sentence:",
+                    options: ["The team are playing well.", "The team is playing well.", "The team am playing well.", "The team be playing well."],
+                    answer: 1
+                },
+                {
+                    question: "What is the plural of 'child'?",
+                    options: ["Childs", "Children", "Childes", "Childen"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct tag question: She's coming, ______?",
+                    options: ["is she", "isn't she", "does she", "doesn't she"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is spelled correctly?",
+                    options: ["Necessary", "Necesary", "Necesery", "Neccesary"],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct form: If I _____ you, I would study more.",
+                    options: ["am", "was", "were", "be"],
+                    answer: 2
+                },
+                {
+                    question: "What is the meaning of 'benevolent'?",
+                    options: ["Cruel", "Kind", "Selfish", "Stingy"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["I have been to London last year.", "I went to London last year.", "I have gone to London last year.", "I go to London last year."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: She is afraid _____ spiders.",
+                    options: ["from", "of", "with", "at"],
+                    answer: 1
+                },
+                {
+                    question: "What is the past participle of 'eat'?",
+                    options: ["Eated", "Ate", "Eaten", "Eating"],
+                    answer: 2
+                },
+                {
+                    question: "Which is a correct conditional sentence?",
+                    options: ["If it will rain, we will cancel the trip.", "If it rains, we will cancel the trip.", "If it rain, we will cancel the trip.", "If it raining, we will cancel the trip."],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'abundant'?",
+                    options: ["Scarce", "Plentiful", "Limited", "Rare"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The _____ of the mountain was breathtaking.",
+                    options: ["sight", "view", "scene", "look"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence contains a relative clause?",
+                    options: ["I know the man who you met.", "I know the man you met him.", "I know the man which you met.", "I know the man, you met him."],
+                    answer: 0
+                },
+                {
+                    question: "What is the opposite of 'ancient'?",
+                    options: ["Old", "Modern", "Historic", "Classic"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct modal verb: You _____ finish your homework before you go out.",
+                    options: ["must", "can", "may", "would"],
+                    answer: 0
+                },
+                {
+                    question: "Which is the correct passive form?",
+                    options: ["The letter was written by John.", "The letter was wrote by John.", "The letter written by John.", "The letter was writing by John."],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'ephemeral'?",
+                    options: ["Permanent", "Temporary", "Eternal", "Lasting"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: She made a _____ of thanks to everyone who helped her.",
+                    options: ["speech", "talk", "say", "tell"],
+                    answer: 0
+                },
+                {
+                    question: "Which sentence is punctuated correctly?",
+                    options: ["I need to buy: apples, bananas, and oranges.", "I need to buy apples, bananas, and oranges.", "I need to buy apples bananas and oranges.", "I need to buy; apples, bananas, and oranges."],
+                    answer: 1
+                },
+                {
+                    question: "What is the past tense of 'bring'?",
+                    options: ["Brang", "Brought", "Bringed", "Brung"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The weather is _____ today than yesterday.",
+                    options: ["more better", "better", "gooder", "more good"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'vivid'?",
+                    options: ["Dull", "Bright", "Clear", "Fuzzy"],
+                    answer: 2
+                },
+                {
+                    question: "Which sentence uses the correct article?",
+                    options: ["She is a honest person.", "She is an honest person.", "She is the honest person.", "She is honest person."],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'meticulous'?",
+                    options: ["Careless", "Detailed", "Quick", "Simple"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct form: He _____ to the gym every day.",
+                    options: ["go", "goes", "is going", "gone"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'expand'?",
+                    options: ["Grow", "Contract", "Extend", "Increase"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a verb?",
+                    options: ["Happiness", "Beautiful", "Create", "Quickly"],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct preposition: I'm good _____ math.",
+                    options: ["at", "in", "on", "with"],
+                    answer: 0
+                },
+                {
+                    question: "What is the plural of 'mouse' (animal)?",
+                    options: ["Mouses", "Mice", "Meese", "Mouse"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is in the present continuous tense?",
+                    options: ["I work every day.", "I am working right now.", "I worked yesterday.", "I have worked here for years."],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'brave'?",
+                    options: ["Fearful", "Courageous", "Timid", "Shy"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: Please _____ the instructions carefully.",
+                    options: ["follow", "following", "follows", "followed"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'ambiguous'?",
+                    options: ["Clear", "Unclear", "Simple", "Direct"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["She don't have any money.", "She doesn't have any money.", "She hasn't any money.", "She not has any money."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct comparative form: This is the _____ book I've ever read.",
+                    options: ["most interesting", "interestingest", "more interesting", "interestinger"],
+                    answer: 0
+                },
+                {
+                    question: "What is the past participle of 'write'?",
+                    options: ["Wrote", "Written", "Writed", "Write"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is an adverb?",
+                    options: ["Quick", "Quickly", "Quickness", "Quicken"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: She arrived _____ the airport at 9 PM.",
+                    options: ["to", "at", "in", "on"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'victory'?",
+                    options: ["Win", "Success", "Defeat", "Triumph"],
+                    answer: 2
+                },
+                {
+                    question: "Which sentence uses 'their' correctly?",
+                    options: ["Their going to the party.", "There going to the party.", "They're going to the party.", "They are going to the party."],
+                    answer: 3
+                },
+                {
+                    question: "What is the synonym of 'famous'?",
+                    options: ["Unknown", "Well-known", "Infamous", "Obscure"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ my keys at home this morning.",
+                    options: ["forgot", "forget", "forgotten", "forgetting"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'diligent'?",
+                    options: ["Lazy", "Hardworking", "Careless", "Slow"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is in the future tense?",
+                    options: ["I am going to the store.", "I will go to the store tomorrow.", "I went to the store yesterday.", "I have gone to the store."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The movie was so _____ that I fell asleep.",
+                    options: ["exciting", "boring", "interesting", "funny"],
+                    answer: 1
+                },
+                {
+                    question: "What is the plural of 'knife'?",
+                    options: ["Knifes", "Knives", "Knife", "Kniven"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a conjunction?",
+                    options: ["And", "Happy", "Quickly", "Table"],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct preposition: I'm interested _____ learning Spanish.",
+                    options: ["in", "on", "at", "for"],
+                    answer: 0
+                },
+                {
+                    question: "What is the opposite of 'innocent'?",
+                    options: ["Guilty", "Pure", "Naive", "Blameless"],
+                    answer: 0
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["The data shows that the theory is correct.", "The data show that the theory is correct.", "The data showing that the theory is correct.", "The data have showing that the theory is correct."],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'enormous'?",
+                    options: ["Tiny", "Huge", "Small", "Little"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct form: She _____ tennis since she was a child.",
+                    options: ["plays", "is playing", "has played", "played"],
+                    answer: 2
+                },
+                {
+                    question: "What is the past tense of 'sing'?",
+                    options: ["Singed", "Sang", "Sung", "Sing"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is an adjective?",
+                    options: ["Run", "Beautiful", "Happily", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I dreamt _____ you last night.",
+                    options: ["for", "about", "with", "at"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'versatile'?",
+                    options: ["Limited", "Adaptable", "Fixed", "Rigid"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses 'its' correctly?",
+                    options: ["Its a beautiful day.", "It's a beautiful day.", "The dog wagged it's tail.", "The company increased its profits."],
+                    answer: 3
+                },
+                {
+                    question: "What is the opposite of 'deep'?",
+                    options: ["Shallow", "High", "Long", "Wide"],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: I can't _____ the answer to this question.",
+                    options: ["find", "found", "finding", "finds"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'accurate'?",
+                    options: ["Incorrect", "Precise", "Wrong", "False"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is in the present perfect tense?",
+                    options: ["I eat breakfast every day.", "I am eating breakfast.", "I have eaten breakfast.", "I ate breakfast."],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct word: She speaks English _____.",
+                    options: ["fluent", "fluently", "fluency", "fluentness"],
+                    answer: 1
+                },
+                {
+                    question: "What is the plural of 'cactus'?",
+                    options: ["Cactuses", "Cacti", "Cactus", "Cactusses"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a preposition?",
+                    options: ["Run", "Under", "Happy", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I'm proud _____ my son's achievements.",
+                    options: ["for", "of", "with", "at"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'flexible'?",
+                    options: ["Stiff", "Bendable", "Pliable", "Supple"],
+                    answer: 0
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["Me and my friend went to the movies.", "My friend and I went to the movies.", "My friend and me went to the movies.", "I and my friend went to the movies."],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'brief'?",
+                    options: ["Long", "Short", "Detailed", "Extended"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct form: By next year, I _____ here for five years.",
+                    options: ["will work", "will have worked", "work", "am working"],
+                    answer: 1
+                },
+                {
+                    question: "What is the past participle of 'swim'?",
+                    options: ["Swam", "Swum", "Swimmed", "Swim"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a pronoun?",
+                    options: ["Run", "He", "Beautiful", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I apologized _____ being late.",
+                    options: ["for", "about", "with", "at"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'obsolete'?",
+                    options: ["Modern", "Outdated", "Current", "New"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses 'whom' correctly?",
+                    options: ["Whom is coming to the party?", "To whom did you give the book?", "Whom did this?", "Whom is responsible?"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'wealthy'?",
+                    options: ["Rich", "Poor", "Affluent", "Prosperous"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The teacher asked us to _____ quietly during the exam.",
+                    options: ["work", "working", "works", "worked"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'essential'?",
+                    options: ["Optional", "Necessary", "Extra", "Additional"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is in the past continuous tense?",
+                    options: ["I was watching TV when the phone rang.", "I watched TV yesterday.", "I have watched TV.", "I watch TV every day."],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: This is _____ interesting book.",
+                    options: ["a", "an", "the", "no article"],
+                    answer: 1
+                },
+                {
+                    question: "What is the plural of 'analysis'?",
+                    options: ["Analysises", "Analyses", "Analysis", "Analysises"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is an interjection?",
+                    options: ["Run", "Wow", "Beautiful", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I'm worried _____ my exam results.",
+                    options: ["for", "about", "with", "at"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'pragmatic'?",
+                    options: ["Idealistic", "Practical", "Theoretical", "Dreamy"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["The staff is happy with their new manager.", "The staff are happy with their new manager.", "The staff am happy with their new manager.", "The staff be happy with their new manager."],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'conceal'?",
+                    options: ["Hide", "Reveal", "Cover", "Bury"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ to the music when you called.",
+                    options: ["listened", "was listening", "am listening", "listen"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'vibrant'?",
+                    options: ["Dull", "Lively", "Boring", "Tired"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct verb tense?",
+                    options: ["If I had known, I would have come earlier.", "If I would have known, I would have come earlier.", "If I had knew, I would have come earlier.", "If I known, I would have come earlier."],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: She's the _____ girl in the class.",
+                    options: ["taller", "tallest", "most tall", "more taller"],
+                    answer: 1
+                },
+                {
+                    question: "What is the past tense of 'fly'?",
+                    options: ["Flied", "Flew", "Flown", "Flyed"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a noun?",
+                    options: ["Run", "Beautiful", "Happiness", "Quickly"],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct preposition: I'm allergic _____ cats.",
+                    options: ["to", "for", "with", "at"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'resilient'?",
+                    options: ["Fragile", "Tough", "Weak", "Delicate"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The company's _____ increased by 20% this year.",
+                    options: ["revenue", "revenual", "revolution", "revoke"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'diligent'?",
+                    options: ["Lazy", "Hardworking", "Careless", "Slow"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct verb form?",
+                    options: ["She has been working here for five years.", "She has working here for five years.", "She has been work here for five years.", "She has been worked here for five years."],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct preposition: I'm not familiar _____ this subject.",
+                    options: ["with", "to", "for", "at"],
+                    answer: 0
+                },
+                {
+                    question: "What is the opposite of 'optimistic'?",
+                    options: ["Pessimistic", "Happy", "Positive", "Hopeful"],
+                    answer: 0
+                },
+                {
+                    question: "Which word is spelled correctly?",
+                    options: ["Environment", "Enviroment", "Envirement", "Enviroment"],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: The teacher _____ the students to study for the exam.",
+                    options: ["advised", "advice", "advising", "advices"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'ambiguous'?",
+                    options: ["Clear", "Unclear", "Simple", "Direct"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is in the passive voice?",
+                    options: ["The cat chased the mouse.", "The mouse was chased by the cat.", "The mouse is chasing the cat.", "The cat is chased by the mouse."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I need to _____ my clothes before going out.",
+                    options: ["choose", "chose", "chosen", "choosing"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'brilliant'?",
+                    options: ["Dull", "Intelligent", "Stupid", "Simple"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct punctuation?",
+                    options: ["The students books are on the desk.", "The student's books are on the desk.", "The students' books are on the desk.", "The students's books are on the desk."],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct word: She _____ her homework every day.",
+                    options: ["do", "does", "did", "done"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'arrive'?",
+                    options: ["Come", "Leave", "Go", "Enter"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is an adverb?",
+                    options: ["Quick", "Quickly", "Quickness", "Quicken"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I'm looking _____ my keys.",
+                    options: ["for", "at", "to", "with"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'meticulous'?",
+                    options: ["Careless", "Detailed", "Quick", "Simple"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["She don't like pizza.", "She doesn't like pizza.", "She isn't like pizza.", "She not like pizza."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The _____ of the story was surprising.",
+                    options: ["end", "ending", "ended", "ends"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'famous'?",
+                    options: ["Unknown", "Well-known", "Infamous", "Obscure"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct tense?",
+                    options: ["I have seen that movie yesterday.", "I saw that movie yesterday.", "I see that movie yesterday.", "I had seen that movie yesterday."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: She is _____ than her sister.",
+                    options: ["tall", "taller", "tallest", "more tall"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'begin'?",
+                    options: ["Start", "Finish", "Continue", "Pause"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a conjunction?",
+                    options: ["And", "Happy", "Quickly", "Table"],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct preposition: I'm afraid _____ heights.",
+                    options: ["of", "for", "with", "at"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'versatile'?",
+                    options: ["Limited", "Adaptable", "Fixed", "Rigid"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["The data is correct.", "The data are correct.", "The data am correct.", "The data be correct."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ to the store yesterday.",
+                    options: ["go", "went", "gone", "going"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'happy'?",
+                    options: ["Sad", "Joyful", "Angry", "Tired"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct article?",
+                    options: ["She is a honest person.", "She is an honest person.", "She is the honest person.", "She is honest person."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The children _____ playing in the park.",
+                    options: ["is", "am", "are", "be"],
+                    answer: 2
+                },
+                {
+                    question: "What is the opposite of 'love'?",
+                    options: ["Like", "Hate", "Enjoy", "Appreciate"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a verb?",
+                    options: ["Happiness", "Beautiful", "Run", "Quickly"],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct preposition: I'm good _____ math.",
+                    options: ["at", "in", "on", "with"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'pragmatic'?",
+                    options: ["Idealistic", "Practical", "Theoretical", "Dreamy"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["Me and my friend went to the movies.", "My friend and I went to the movies.", "My friend and me went to the movies.", "I and my friend went to the movies."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ my keys at home this morning.",
+                    options: ["forgot", "forget", "forgotten", "forgetting"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'brave'?",
+                    options: ["Fearful", "Courageous", "Timid", "Shy"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct punctuation?",
+                    options: ["The cat sat on the mat.", "The cat sat on the mat", "The cat sat, on the mat.", "The cat sat on the mat;"],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: She speaks English _____.",
+                    options: ["fluent", "fluently", "fluency", "fluentness"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'expensive'?",
+                    options: ["Costly", "Cheap", "Valuable", "Priceless"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a noun?",
+                    options: ["Run", "Beautiful", "Happiness", "Quickly"],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct preposition: I'm interested _____ learning French.",
+                    options: ["in", "on", "at", "for"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'resilient'?",
+                    options: ["Fragile", "Tough", "Weak", "Delicate"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["She don't have any money.", "She doesn't have any money.", "She hasn't any money.", "She not has any money."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The _____ of the mountain was breathtaking.",
+                    options: ["sight", "view", "scene", "look"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'accurate'?",
+                    options: ["Incorrect", "Precise", "Wrong", "False"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct verb form?",
+                    options: ["I have been to London last year.", "I went to London last year.", "I have gone to London last year.", "I go to London last year."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I need to _____ my homework.",
+                    options: ["do", "does", "did", "done"],
+                    answer: 0
+                },
+                {
+                    question: "What is the opposite of 'always'?",
+                    options: ["Never", "Sometimes", "Often", "Usually"],
+                    answer: 0
+                },
+                {
+                    question: "Which word is an adjective?",
+                    options: ["Run", "Beautiful", "Happily", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: She arrived _____ the airport at 9 PM.",
+                    options: ["to", "at", "in", "on"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'obsolete'?",
+                    options: ["Modern", "Outdated", "Current", "New"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["The team are playing well.", "The team is playing well.", "The team am playing well.", "The team be playing well."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ to the music when you called.",
+                    options: ["listened", "was listening", "am listening", "listen"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'essential'?",
+                    options: ["Optional", "Necessary", "Extra", "Additional"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct pronoun?",
+                    options: ["Me and him went to the store.", "He and I went to the store.", "Him and me went to the store.", "I and him went to the store."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The teacher asked us to _____ quietly during the exam.",
+                    options: ["work", "working", "works", "worked"],
+                    answer: 0
+                },
+                {
+                    question: "What is the opposite of 'victory'?",
+                    options: ["Win", "Success", "Defeat", "Triumph"],
+                    answer: 2
+                },
+                {
+                    question: "Which word is a preposition?",
+                    options: ["Run", "Under", "Happy", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I'm proud _____ my son's achievements.",
+                    options: ["for", "of", "with", "at"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'ephemeral'?",
+                    options: ["Permanent", "Temporary", "Eternal", "Lasting"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["I have been working here for five years.", "I have working here for five years.", "I have been work here for five years.", "I have been worked here for five years."],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: She is the _____ girl in the class.",
+                    options: ["taller", "tallest", "most tall", "more taller"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'vivid'?",
+                    options: ["Dull", "Bright", "Clear", "Fuzzy"],
+                    answer: 2
+                },
+                {
+                    question: "Which sentence uses the correct tense?",
+                    options: ["If I will see him, I will tell him.", "If I see him, I will tell him.", "If I saw him, I will tell him.", "If I had seen him, I will tell him."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I can't _____ the answer to this question.",
+                    options: ["find", "found", "finding", "finds"],
+                    answer: 0
+                },
+                {
+                    question: "What is the opposite of 'ancient'?",
+                    options: ["Old", "Modern", "Historic", "Classic"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is an interjection?",
+                    options: ["Run", "Wow", "Beautiful", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I'm worried _____ my exam results.",
+                    options: ["for", "about", "with", "at"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'benevolent'?",
+                    options: ["Cruel", "Kind", "Selfish", "Stingy"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["The data shows that the theory is correct.", "The data show that the theory is correct.", "The data showing that the theory is correct.", "The data have showing that the theory is correct."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: She made a _____ of thanks to everyone who helped her.",
+                    options: ["speech", "talk", "say", "tell"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'enormous'?",
+                    options: ["Tiny", "Huge", "Small", "Little"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct verb form?",
+                    options: ["I have eaten breakfast.", "I have ate breakfast.", "I have eat breakfast.", "I have eating breakfast."],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: The weather is _____ today than yesterday.",
+                    options: ["more better", "better", "gooder", "more good"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'generous'?",
+                    options: ["Kind", "Stingy", "Friendly", "Polite"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a pronoun?",
+                    options: ["Run", "He", "Beautiful", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I apologized _____ being late.",
+                    options: ["for", "about", "with", "at"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'ambiguous'?",
+                    options: ["Clear", "Unclear", "Simple", "Direct"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["She don't like coffee.", "She doesn't like coffee.", "She isn't like coffee.", "She not like coffee."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ my keys at home this morning.",
+                    options: ["forgot", "forget", "forgotten", "forgetting"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'famous'?",
+                    options: ["Unknown", "Well-known", "Infamous", "Obscure"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct punctuation?",
+                    options: ["I need to buy: apples, bananas, and oranges.", "I need to buy apples, bananas, and oranges.", "I need to buy apples bananas and oranges.", "I need to buy; apples, bananas, and oranges."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: She _____ tennis since she was a child.",
+                    options: ["plays", "is playing", "has played", "played"],
+                    answer: 2
+                },
+                {
+                    question: "What is the opposite of 'expand'?",
+                    options: ["Grow", "Contract", "Extend", "Increase"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a verb?",
+                    options: ["Happiness", "Beautiful", "Create", "Quickly"],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct preposition: I'm good _____ math.",
+                    options: ["at", "in", "on", "with"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'meticulous'?",
+                    options: ["Careless", "Detailed", "Quick", "Simple"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["The staff is happy with their new manager.", "The staff are happy with their new manager.", "The staff am happy with their new manager.", "The staff be happy with their new manager."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: Please _____ the instructions carefully.",
+                    options: ["follow", "following", "follows", "followed"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'accurate'?",
+                    options: ["Incorrect", "Precise", "Wrong", "False"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct tense?",
+                    options: ["I was watching TV when the phone rang.", "I watched TV when the phone rang.", "I am watching TV when the phone rang.", "I have watched TV when the phone rang."],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: This is _____ interesting book.",
+                    options: ["a", "an", "the", "no article"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'always'?",
+                    options: ["Never", "Sometimes", "Often", "Usually"],
+                    answer: 0
+                },
+                {
+                    question: "Which word is an adjective?",
+                    options: ["Run", "Beautiful", "Happily", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: She arrived _____ the airport at 9 PM.",
+                    options: ["to", "at", "in", "on"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'versatile'?",
+                    options: ["Limited", "Adaptable", "Fixed", "Rigid"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["Me and my friend went to the movies.", "My friend and I went to the movies.", "My friend and me went to the movies.", "I and my friend went to the movies."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ to the store yesterday.",
+                    options: ["go", "went", "gone", "going"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'happy'?",
+                    options: ["Sad", "Joyful", "Angry", "Tired"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct article?",
+                    options: ["She is a honest person.", "She is an honest person.", "She is the honest person.", "She is honest person."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The children _____ playing in the park.",
+                    options: ["is", "am", "are", "be"],
+                    answer: 2
+                },
+                {
+                    question: "What is the opposite of 'love'?",
+                    options: ["Like", "Hate", "Enjoy", "Appreciate"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a verb?",
+                    options: ["Happiness", "Beautiful", "Run", "Quickly"],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct preposition: I'm good _____ math.",
+                    options: ["at", "in", "on", "with"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'pragmatic'?",
+                    options: ["Idealistic", "Practical", "Theoretical", "Dreamy"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["Me and my friend went to the movies.", "My friend and I went to the movies.", "My friend and me went to the movies.", "I and my friend went to the movies."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ my keys at home this morning.",
+                    options: ["forgot", "forget", "forgotten", "forgetting"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'brave'?",
+                    options: ["Fearful", "Courageous", "Timid", "Shy"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct punctuation?",
+                    options: ["The cat sat on the mat.", "The cat sat on the mat", "The cat sat, on the mat.", "The cat sat on the mat;"],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: She speaks English _____.",
+                    options: ["fluent", "fluently", "fluency", "fluentness"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'expensive'?",
+                    options: ["Costly", "Cheap", "Valuable", "Priceless"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a noun?",
+                    options: ["Run", "Beautiful", "Happiness", "Quickly"],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct preposition: I'm interested _____ learning French.",
+                    options: ["in", "on", "at", "for"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'resilient'?",
+                    options: ["Fragile", "Tough", "Weak", "Delicate"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["She don't have any money.", "She doesn't have any money.", "She hasn't any money.", "She not has any money."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The _____ of the mountain was breathtaking.",
+                    options: ["sight", "view", "scene", "look"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'accurate'?",
+                    options: ["Incorrect", "Precise", "Wrong", "False"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct verb form?",
+                    options: ["I have been to London last year.", "I went to London last year.", "I have gone to London last year.", "I go to London last year."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I need to _____ my homework.",
+                    options: ["do", "does", "did", "done"],
+                    answer: 0
+                },
+                {
+                    question: "What is the opposite of 'always'?",
+                    options: ["Never", "Sometimes", "Often", "Usually"],
+                    answer: 0
+                },
+                {
+                    question: "Which word is an adjective?",
+                    options: ["Run", "Beautiful", "Happily", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: She arrived _____ the airport at 9 PM.",
+                    options: ["to", "at", "in", "on"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'obsolete'?",
+                    options: ["Modern", "Outdated", "Current", "New"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["The team are playing well.", "The team is playing well.", "The team am playing well.", "The team be playing well."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ to the music when you called.",
+                    options: ["listened", "was listening", "am listening", "listen"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'essential'?",
+                    options: ["Optional", "Necessary", "Extra", "Additional"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct pronoun?",
+                    options: ["Me and him went to the store.", "He and I went to the store.", "Him and me went to the store.", "I and him went to the store."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The teacher asked us to _____ quietly during the exam.",
+                    options: ["work", "working", "works", "worked"],
+                    answer: 0
+                },
+                {
+                    question: "What is the opposite of 'victory'?",
+                    options: ["Win", "Success", "Defeat", "Triumph"],
+                    answer: 2
+                },
+                {
+                    question: "Which word is a preposition?",
+                    options: ["Run", "Under", "Happy", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I'm proud _____ my son's achievements.",
+                    options: ["for", "of", "with", "at"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'ephemeral'?",
+                    options: ["Permanent", "Temporary", "Eternal", "Lasting"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["I have been working here for five years.", "I have working here for five years.", "I have been work here for five years.", "I have been worked here for five years."],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: She is the _____ girl in the class.",
+                    options: ["taller", "tallest", "most tall", "more taller"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'vivid'?",
+                    options: ["Dull", "Bright", "Clear", "Fuzzy"],
+                    answer: 2
+                },
+                {
+                    question: "Which sentence uses the correct tense?",
+                    options: ["If I will see him, I will tell him.", "If I see him, I will tell him.", "If I saw him, I will tell him.", "If I had seen him, I will tell him."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I can't _____ the answer to this question.",
+                    options: ["find", "found", "finding", "finds"],
+                    answer: 0
+                },
+                {
+                    question: "What is the opposite of 'ancient'?",
+                    options: ["Old", "Modern", "Historic", "Classic"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is an interjection?",
+                    options: ["Run", "Wow", "Beautiful", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I'm worried _____ my exam results.",
+                    options: ["for", "about", "with", "at"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'benevolent'?",
+                    options: ["Cruel", "Kind", "Selfish", "Stingy"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["The data shows that the theory is correct.", "The data show that the theory is correct.", "The data showing that the theory is correct.", "The data have showing that the theory is correct."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: She made a _____ of thanks to everyone who helped her.",
+                    options: ["speech", "talk", "say", "tell"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'enormous'?",
+                    options: ["Tiny", "Huge", "Small", "Little"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct verb form?",
+                    options: ["I have eaten breakfast.", "I have ate breakfast.", "I have eat breakfast.", "I have eating breakfast."],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: The weather is _____ today than yesterday.",
+                    options: ["more better", "better", "gooder", "more good"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'generous'?",
+                    options: ["Kind", "Stingy", "Friendly", "Polite"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a pronoun?",
+                    options: ["Run", "He", "Beautiful", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I apologized _____ being late.",
+                    options: ["for", "about", "with", "at"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'ambiguous'?",
+                    options: ["Clear", "Unclear", "Simple", "Direct"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["She don't like coffee.", "She doesn't like coffee.", "She isn't like coffee.", "She not like coffee."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ my keys at home this morning.",
+                    options: ["forgot", "forget", "forgotten", "forgetting"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'famous'?",
+                    options: ["Unknown", "Well-known", "Infamous", "Obscure"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct punctuation?",
+                    options: ["I need to buy: apples, bananas, and oranges.", "I need to buy apples, bananas, and oranges.", "I need to buy apples bananas and oranges.", "I need to buy; apples, bananas, and oranges."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: She _____ tennis since she was a child.",
+                    options: ["plays", "is playing", "has played", "played"],
+                    answer: 2
+                },
+                {
+                    question: "What is the opposite of 'expand'?",
+                    options: ["Grow", "Contract", "Extend", "Increase"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a verb?",
+                    options: ["Happiness", "Beautiful", "Create", "Quickly"],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct preposition: I'm good _____ math.",
+                    options: ["at", "in", "on", "with"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'meticulous'?",
+                    options: ["Careless", "Detailed", "Quick", "Simple"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["The staff is happy with their new manager.", "The staff are happy with their new manager.", "The staff am happy with their new manager.", "The staff be happy with their new manager."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: Please _____ the instructions carefully.",
+                    options: ["follow", "following", "follows", "followed"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'accurate'?",
+                    options: ["Incorrect", "Precise", "Wrong", "False"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct tense?",
+                    options: ["I was watching TV when the phone rang.", "I watched TV when the phone rang.", "I am watching TV when the phone rang.", "I have watched TV when the phone rang."],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: This is _____ interesting book.",
+                    options: ["a", "an", "the", "no article"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'always'?",
+                    options: ["Never", "Sometimes", "Often", "Usually"],
+                    answer: 0
+                },
+                {
+                    question: "Which word is an adjective?",
+                    options: ["Run", "Beautiful", "Happily", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: She arrived _____ the airport at 9 PM.",
+                    options: ["to", "at", "in", "on"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'versatile'?",
+                    options: ["Limited", "Adaptable", "Fixed", "Rigid"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["Me and my friend went to the movies.", "My friend and I went to the movies.", "My friend and me went to the movies.", "I and my friend went to the movies."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ to the store yesterday.",
+                    options: ["go", "went", "gone", "going"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'happy'?",
+                    options: ["Sad", "Joyful", "Angry", "Tired"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct article?",
+                    options: ["She is a honest person.", "She is an honest person.", "She is the honest person.", "She is honest person."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The children _____ playing in the park.",
+                    options: ["is", "am", "are", "be"],
+                    answer: 2
+                },
+                {
+                    question: "What is the opposite of 'love'?",
+                    options: ["Like", "Hate", "Enjoy", "Appreciate"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a verb?",
+                    options: ["Happiness", "Beautiful", "Run", "Quickly"],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct preposition: I'm good _____ math.",
+                    options: ["at", "in", "on", "with"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'pragmatic'?",
+                    options: ["Idealistic", "Practical", "Theoretical", "Dreamy"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["Me and my friend went to the movies.", "My friend and I went to the movies.", "My friend and me went to the movies.", "I and my friend went to the movies."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ my keys at home this morning.",
+                    options: ["forgot", "forget", "forgotten", "forgetting"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'brave'?",
+                    options: ["Fearful", "Courageous", "Timid", "Shy"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct punctuation?",
+                    options: ["The cat sat on the mat.", "The cat sat on the mat", "The cat sat, on the mat.", "The cat sat on the mat;"],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: She speaks English _____.",
+                    options: ["fluent", "fluently", "fluency", "fluentness"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'expensive'?",
+                    options: ["Costly", "Cheap", "Valuable", "Priceless"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a noun?",
+                    options: ["Run", "Beautiful", "Happiness", "Quickly"],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct preposition: I'm interested _____ learning French.",
+                    options: ["in", "on", "at", "for"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'resilient'?",
+                    options: ["Fragile", "Tough", "Weak", "Delicate"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["She don't have any money.", "She doesn't have any money.", "She hasn't any money.", "She not has any money."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The _____ of the mountain was breathtaking.",
+                    options: ["sight", "view", "scene", "look"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'accurate'?",
+                    options: ["Incorrect", "Precise", "Wrong", "False"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct verb form?",
+                    options: ["I have been to London last year.", "I went to London last year.", "I have gone to London last year.", "I go to London last year."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I need to _____ my homework.",
+                    options: ["do", "does", "did", "done"],
+                    answer: 0
+                },
+                {
+                    question: "What is the opposite of 'always'?",
+                    options: ["Never", "Sometimes", "Often", "Usually"],
+                    answer: 0
+                },
+                {
+                    question: "Which word is an adjective?",
+                    options: ["Run", "Beautiful", "Happily", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: She arrived _____ the airport at 9 PM.",
+                    options: ["to", "at", "in", "on"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'obsolete'?",
+                    options: ["Modern", "Outdated", "Current", "New"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["The team are playing well.", "The team is playing well.", "The team am playing well.", "The team be playing well."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ to the music when you called.",
+                    options: ["listened", "was listening", "am listening", "listen"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'essential'?",
+                    options: ["Optional", "Necessary", "Extra", "Additional"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct pronoun?",
+                    options: ["Me and him went to the store.", "He and I went to the store.", "Him and me went to the store.", "I and him went to the store."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The teacher asked us to _____ quietly during the exam.",
+                    options: ["work", "working", "works", "worked"],
+                    answer: 0
+                },
+                {
+                    question: "What is the opposite of 'victory'?",
+                    options: ["Win", "Success", "Defeat", "Triumph"],
+                    answer: 2
+                },
+                {
+                    question: "Which word is a preposition?",
+                    options: ["Run", "Under", "Happy", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I'm proud _____ my son's achievements.",
+                    options: ["for", "of", "with", "at"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'ephemeral'?",
+                    options: ["Permanent", "Temporary", "Eternal", "Lasting"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["I have been working here for five years.", "I have working here for five years.", "I have been work here for five years.", "I have been worked here for five years."],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: She is the _____ girl in the class.",
+                    options: ["taller", "tallest", "most tall", "more taller"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'vivid'?",
+                    options: ["Dull", "Bright", "Clear", "Fuzzy"],
+                    answer: 2
+                },
+                {
+                    question: "Which sentence uses the correct tense?",
+                    options: ["If I will see him, I will tell him.", "If I see him, I will tell him.", "If I saw him, I will tell him.", "If I had seen him, I will tell him."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I can't _____ the answer to this question.",
+                    options: ["find", "found", "finding", "finds"],
+                    answer: 0
+                },
+                {
+                    question: "What is the opposite of 'ancient'?",
+                    options: ["Old", "Modern", "Historic", "Classic"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is an interjection?",
+                    options: ["Run", "Wow", "Beautiful", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I'm worried _____ my exam results.",
+                    options: ["for", "about", "with", "at"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'benevolent'?",
+                    options: ["Cruel", "Kind", "Selfish", "Stingy"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["The data shows that the theory is correct.", "The data show that the theory is correct.", "The data showing that the theory is correct.", "The data have showing that the theory is correct."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: She made a _____ of thanks to everyone who helped her.",
+                    options: ["speech", "talk", "say", "tell"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'enormous'?",
+                    options: ["Tiny", "Huge", "Small", "Little"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct verb form?",
+                    options: ["I have eaten breakfast.", "I have ate breakfast.", "I have eat breakfast.", "I have eating breakfast."],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: The weather is _____ today than yesterday.",
+                    options: ["more better", "better", "gooder", "more good"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'generous'?",
+                    options: ["Kind", "Stingy", "Friendly", "Polite"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a pronoun?",
+                    options: ["Run", "He", "Beautiful", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I apologized _____ being late.",
+                    options: ["for", "about", "with", "at"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'ambiguous'?",
+                    options: ["Clear", "Unclear", "Simple", "Direct"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["She don't like coffee.", "She doesn't like coffee.", "She isn't like coffee.", "She not like coffee."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ my keys at home this morning.",
+                    options: ["forgot", "forget", "forgotten", "forgetting"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'famous'?",
+                    options: ["Unknown", "Well-known", "Infamous", "Obscure"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct punctuation?",
+                    options: ["I need to buy: apples, bananas, and oranges.", "I need to buy apples, bananas, and oranges.", "I need to buy apples bananas and oranges.", "I need to buy; apples, bananas, and oranges."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: She _____ tennis since she was a child.",
+                    options: ["plays", "is playing", "has played", "played"],
+                    answer: 2
+                },
+                {
+                    question: "What is the opposite of 'expand'?",
+                    options: ["Grow", "Contract", "Extend", "Increase"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a verb?",
+                    options: ["Happiness", "Beautiful", "Create", "Quickly"],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct preposition: I'm good _____ math.",
+                    options: ["at", "in", "on", "with"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'meticulous'?",
+                    options: ["Careless", "Detailed", "Quick", "Simple"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["The staff is happy with their new manager.", "The staff are happy with their new manager.", "The staff am happy with their new manager.", "The staff be happy with their new manager."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: Please _____ the instructions carefully.",
+                    options: ["follow", "following", "follows", "followed"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'accurate'?",
+                    options: ["Incorrect", "Precise", "Wrong", "False"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct tense?",
+                    options: ["I was watching TV when the phone rang.", "I watched TV when the phone rang.", "I am watching TV when the phone rang.", "I have watched TV when the phone rang."],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: This is _____ interesting book.",
+                    options: ["a", "an", "the", "no article"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'always'?",
+                    options: ["Never", "Sometimes", "Often", "Usually"],
+                    answer: 0
+                },
+                {
+                    question: "Which word is an adjective?",
+                    options: ["Run", "Beautiful", "Happily", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: She arrived _____ the airport at 9 PM.",
+                    options: ["to", "at", "in", "on"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'versatile'?",
+                    options: ["Limited", "Adaptable", "Fixed", "Rigid"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["Me and my friend went to the movies.", "My friend and I went to the movies.", "My friend and me went to the movies.", "I and my friend went to the movies."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ to the store yesterday.",
+                    options: ["go", "went", "gone", "going"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'happy'?",
+                    options: ["Sad", "Joyful", "Angry", "Tired"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct article?",
+                    options: ["She is a honest person.", "She is an honest person.", "She is the honest person.", "She is honest person."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The children _____ playing in the park.",
+                    options: ["is", "am", "are", "be"],
+                    answer: 2
+                },
+                {
+                    question: "What is the opposite of 'love'?",
+                    options: ["Like", "Hate", "Enjoy", "Appreciate"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a verb?",
+                    options: ["Happiness", "Beautiful", "Run", "Quickly"],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct preposition: I'm good _____ math.",
+                    options: ["at", "in", "on", "with"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'pragmatic'?",
+                    options: ["Idealistic", "Practical", "Theoretical", "Dreamy"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["Me and my friend went to the movies.", "My friend and I went to the movies.", "My friend and me went to the movies.", "I and my friend went to the movies."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ my keys at home this morning.",
+                    options: ["forgot", "forget", "forgotten", "forgetting"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'brave'?",
+                    options: ["Fearful", "Courageous", "Timid", "Shy"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct punctuation?",
+                    options: ["The cat sat on the mat.", "The cat sat on the mat", "The cat sat, on the mat.", "The cat sat on the mat;"],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: She speaks English _____.",
+                    options: ["fluent", "fluently", "fluency", "fluentness"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'expensive'?",
+                    options: ["Costly", "Cheap", "Valuable", "Priceless"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a noun?",
+                    options: ["Run", "Beautiful", "Happiness", "Quickly"],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct preposition: I'm interested _____ learning French.",
+                    options: ["in", "on", "at", "for"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'resilient'?",
+                    options: ["Fragile", "Tough", "Weak", "Delicate"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["She don't have any money.", "She doesn't have any money.", "She hasn't any money.", "She not has any money."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The _____ of the mountain was breathtaking.",
+                    options: ["sight", "view", "scene", "look"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'accurate'?",
+                    options: ["Incorrect", "Precise", "Wrong", "False"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct verb form?",
+                    options: ["I have been to London last year.", "I went to London last year.", "I have gone to London last year.", "I go to London last year."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I need to _____ my homework.",
+                    options: ["do", "does", "did", "done"],
+                    answer: 0
+                },
+                {
+                    question: "What is the opposite of 'always'?",
+                    options: ["Never", "Sometimes", "Often", "Usually"],
+                    answer: 0
+                },
+                {
+                    question: "Which word is an adjective?",
+                    options: ["Run", "Beautiful", "Happily", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: She arrived _____ the airport at 9 PM.",
+                    options: ["to", "at", "in", "on"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'obsolete'?",
+                    options: ["Modern", "Outdated", "Current", "New"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["The team are playing well.", "The team is playing well.", "The team am playing well.", "The team be playing well."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ to the music when you called.",
+                    options: ["listened", "was listening", "am listening", "listen"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'essential'?",
+                    options: ["Optional", "Necessary", "Extra", "Additional"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct pronoun?",
+                    options: ["Me and him went to the store.", "He and I went to the store.", "Him and me went to the store.", "I and him went to the store."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The teacher asked us to _____ quietly during the exam.",
+                    options: ["work", "working", "works", "worked"],
+                    answer: 0
+                },
+                {
+                    question: "What is the opposite of 'victory'?",
+                    options: ["Win", "Success", "Defeat", "Triumph"],
+                    answer: 2
+                },
+                {
+                    question: "Which word is a preposition?",
+                    options: ["Run", "Under", "Happy", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I'm proud _____ my son's achievements.",
+                    options: ["for", "of", "with", "at"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'ephemeral'?",
+                    options: ["Permanent", "Temporary", "Eternal", "Lasting"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["I have been working here for five years.", "I have working here for five years.", "I have been work here for five years.", "I have been worked here for five years."],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: She is the _____ girl in the class.",
+                    options: ["taller", "tallest", "most tall", "more taller"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'vivid'?",
+                    options: ["Dull", "Bright", "Clear", "Fuzzy"],
+                    answer: 2
+                },
+                {
+                    question: "Which sentence uses the correct tense?",
+                    options: ["If I will see him, I will tell him.", "If I see him, I will tell him.", "If I saw him, I will tell him.", "If I had seen him, I will tell him."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I can't _____ the answer to this question.",
+                    options: ["find", "found", "finding", "finds"],
+                    answer: 0
+                },
+                {
+                    question: "What is the opposite of 'ancient'?",
+                    options: ["Old", "Modern", "Historic", "Classic"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is an interjection?",
+                    options: ["Run", "Wow", "Beautiful", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I'm worried _____ my exam results.",
+                    options: ["for", "about", "with", "at"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'benevolent'?",
+                    options: ["Cruel", "Kind", "Selfish", "Stingy"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["The data shows that the theory is correct.", "The data show that the theory is correct.", "The data showing that the theory is correct.", "The data have showing that the theory is correct."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: She made a _____ of thanks to everyone who helped her.",
+                    options: ["speech", "talk", "say", "tell"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'enormous'?",
+                    options: ["Tiny", "Huge", "Small", "Little"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct verb form?",
+                    options: ["I have eaten breakfast.", "I have ate breakfast.", "I have eat breakfast.", "I have eating breakfast."],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: The weather is _____ today than yesterday.",
+                    options: ["more better", "better", "gooder", "more good"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'generous'?",
+                    options: ["Kind", "Stingy", "Friendly", "Polite"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a pronoun?",
+                    options: ["Run", "He", "Beautiful", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I apologized _____ being late.",
+                    options: ["for", "about", "with", "at"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'ambiguous'?",
+                    options: ["Clear", "Unclear", "Simple", "Direct"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["She don't like coffee.", "She doesn't like coffee.", "She isn't like coffee.", "She not like coffee."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ my keys at home this morning.",
+                    options: ["forgot", "forget", "forgotten", "forgetting"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'famous'?",
+                    options: ["Unknown", "Well-known", "Infamous", "Obscure"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct punctuation?",
+                    options: ["I need to buy: apples, bananas, and oranges.", "I need to buy apples, bananas, and oranges.", "I need to buy apples bananas and oranges.", "I need to buy; apples, bananas, and oranges."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: She _____ tennis since she was a child.",
+                    options: ["plays", "is playing", "has played", "played"],
+                    answer: 2
+                },
+                {
+                    question: "What is the opposite of 'expand'?",
+                    options: ["Grow", "Contract", "Extend", "Increase"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a verb?",
+                    options: ["Happiness", "Beautiful", "Create", "Quickly"],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct preposition: I'm good _____ math.",
+                    options: ["at", "in", "on", "with"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'meticulous'?",
+                    options: ["Careless", "Detailed", "Quick", "Simple"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["The staff is happy with their new manager.", "The staff are happy with their new manager.", "The staff am happy with their new manager.", "The staff be happy with their new manager."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: Please _____ the instructions carefully.",
+                    options: ["follow", "following", "follows", "followed"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'accurate'?",
+                    options: ["Incorrect", "Precise", "Wrong", "False"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct tense?",
+                    options: ["I was watching TV when the phone rang.", "I watched TV when the phone rang.", "I am watching TV when the phone rang.", "I have watched TV when the phone rang."],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: This is _____ interesting book.",
+                    options: ["a", "an", "the", "no article"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'always'?",
+                    options: ["Never", "Sometimes", "Often", "Usually"],
+                    answer: 0
+                },
+                {
+                    question: "Which word is an adjective?",
+                    options: ["Run", "Beautiful", "Happily", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: She arrived _____ the airport at 9 PM.",
+                    options: ["to", "at", "in", "on"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'versatile'?",
+                    options: ["Limited", "Adaptable", "Fixed", "Rigid"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["Me and my friend went to the movies.", "My friend and I went to the movies.", "My friend and me went to the movies.", "I and my friend went to the movies."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ to the store yesterday.",
+                    options: ["go", "went", "gone", "going"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'happy'?",
+                    options: ["Sad", "Joyful", "Angry", "Tired"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct article?",
+                    options: ["She is a honest person.", "She is an honest person.", "She is the honest person.", "She is honest person."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The children _____ playing in the park.",
+                    options: ["is", "am", "are", "be"],
+                    answer: 2
+                },
+                {
+                    question: "What is the opposite of 'love'?",
+                    options: ["Like", "Hate", "Enjoy", "Appreciate"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a verb?",
+                    options: ["Happiness", "Beautiful", "Run", "Quickly"],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct preposition: I'm good _____ math.",
+                    options: ["at", "in", "on", "with"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'pragmatic'?",
+                    options: ["Idealistic", "Practical", "Theoretical", "Dreamy"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["Me and my friend went to the movies.", "My friend and I went to the movies.", "My friend and me went to the movies.", "I and my friend went to the movies."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ my keys at home this morning.",
+                    options: ["forgot", "forget", "forgotten", "forgetting"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'brave'?",
+                    options: ["Fearful", "Courageous", "Timid", "Shy"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct punctuation?",
+                    options: ["The cat sat on the mat.", "The cat sat on the mat", "The cat sat, on the mat.", "The cat sat on the mat;"],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: She speaks English _____.",
+                    options: ["fluent", "fluently", "fluency", "fluentness"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'expensive'?",
+                    options: ["Costly", "Cheap", "Valuable", "Priceless"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a noun?",
+                    options: ["Run", "Beautiful", "Happiness", "Quickly"],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct preposition: I'm interested _____ learning French.",
+                    options: ["in", "on", "at", "for"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'resilient'?",
+                    options: ["Fragile", "Tough", "Weak", "Delicate"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["She don't have any money.", "She doesn't have any money.", "She hasn't any money.", "She not has any money."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The _____ of the mountain was breathtaking.",
+                    options: ["sight", "view", "scene", "look"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'accurate'?",
+                    options: ["Incorrect", "Precise", "Wrong", "False"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct verb form?",
+                    options: ["I have been to London last year.", "I went to London last year.", "I have gone to London last year.", "I go to London last year."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I need to _____ my homework.",
+                    options: ["do", "does", "did", "done"],
+                    answer: 0
+                },
+                {
+                    question: "What is the opposite of 'always'?",
+                    options: ["Never", "Sometimes", "Often", "Usually"],
+                    answer: 0
+                },
+                {
+                    question: "Which word is an adjective?",
+                    options: ["Run", "Beautiful", "Happily", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: She arrived _____ the airport at 9 PM.",
+                    options: ["to", "at", "in", "on"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'obsolete'?",
+                    options: ["Modern", "Outdated", "Current", "New"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["The team are playing well.", "The team is playing well.", "The team am playing well.", "The team be playing well."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ to the music when you called.",
+                    options: ["listened", "was listening", "am listening", "listen"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'essential'?",
+                    options: ["Optional", "Necessary", "Extra", "Additional"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct pronoun?",
+                    options: ["Me and him went to the store.", "He and I went to the store.", "Him and me went to the store.", "I and him went to the store."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The teacher asked us to _____ quietly during the exam.",
+                    options: ["work", "working", "works", "worked"],
+                    answer: 0
+                },
+                {
+                    question: "What is the opposite of 'victory'?",
+                    options: ["Win", "Success", "Defeat", "Triumph"],
+                    answer: 2
+                },
+                {
+                    question: "Which word is a preposition?",
+                    options: ["Run", "Under", "Happy", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I'm proud _____ my son's achievements.",
+                    options: ["for", "of", "with", "at"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'ephemeral'?",
+                    options: ["Permanent", "Temporary", "Eternal", "Lasting"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["I have been working here for five years.", "I have working here for five years.", "I have been work here for five years.", "I have been worked here for five years."],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: She is the _____ girl in the class.",
+                    options: ["taller", "tallest", "most tall", "more taller"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'vivid'?",
+                    options: ["Dull", "Bright", "Clear", "Fuzzy"],
+                    answer: 2
+                },
+                {
+                    question: "Which sentence uses the correct tense?",
+                    options: ["If I will see him, I will tell him.", "If I see him, I will tell him.", "If I saw him, I will tell him.", "If I had seen him, I will tell him."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I can't _____ the answer to this question.",
+                    options: ["find", "found", "finding", "finds"],
+                    answer: 0
+                },
+                {
+                    question: "What is the opposite of 'ancient'?",
+                    options: ["Old", "Modern", "Historic", "Classic"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is an interjection?",
+                    options: ["Run", "Wow", "Beautiful", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I'm worried _____ my exam results.",
+                    options: ["for", "about", "with", "at"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'benevolent'?",
+                    options: ["Cruel", "Kind", "Selfish", "Stingy"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["The data shows that the theory is correct.", "The data show that the theory is correct.", "The data showing that the theory is correct.", "The data have showing that the theory is correct."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: She made a _____ of thanks to everyone who helped her.",
+                    options: ["speech", "talk", "say", "tell"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'enormous'?",
+                    options: ["Tiny", "Huge", "Small", "Little"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct verb form?",
+                    options: ["I have eaten breakfast.", "I have ate breakfast.", "I have eat breakfast.", "I have eating breakfast."],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: The weather is _____ today than yesterday.",
+                    options: ["more better", "better", "gooder", "more good"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'generous'?",
+                    options: ["Kind", "Stingy", "Friendly", "Polite"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a pronoun?",
+                    options: ["Run", "He", "Beautiful", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I apologized _____ being late.",
+                    options: ["for", "about", "with", "at"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'ambiguous'?",
+                    options: ["Clear", "Unclear", "Simple", "Direct"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["She don't like coffee.", "She doesn't like coffee.", "She isn't like coffee.", "She not like coffee."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ my keys at home this morning.",
+                    options: ["forgot", "forget", "forgotten", "forgetting"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'famous'?",
+                    options: ["Unknown", "Well-known", "Infamous", "Obscure"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct punctuation?",
+                    options: ["I need to buy: apples, bananas, and oranges.", "I need to buy apples, bananas, and oranges.", "I need to buy apples bananas and oranges.", "I need to buy; apples, bananas, and oranges."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: She _____ tennis since she was a child.",
+                    options: ["plays", "is playing", "has played", "played"],
+                    answer: 2
+                },
+                {
+                    question: "What is the opposite of 'expand'?",
+                    options: ["Grow", "Contract", "Extend", "Increase"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a verb?",
+                    options: ["Happiness", "Beautiful", "Create", "Quickly"],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct preposition: I'm good _____ math.",
+                    options: ["at", "in", "on", "with"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'meticulous'?",
+                    options: ["Careless", "Detailed", "Quick", "Simple"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["The staff is happy with their new manager.", "The staff are happy with their new manager.", "The staff am happy with their new manager.", "The staff be happy with their new manager."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: Please _____ the instructions carefully.",
+                    options: ["follow", "following", "follows", "followed"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'accurate'?",
+                    options: ["Incorrect", "Precise", "Wrong", "False"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct tense?",
+                    options: ["I was watching TV when the phone rang.", "I watched TV when the phone rang.", "I am watching TV when the phone rang.", "I have watched TV when the phone rang."],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: This is _____ interesting book.",
+                    options: ["a", "an", "the", "no article"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'always'?",
+                    options: ["Never", "Sometimes", "Often", "Usually"],
+                    answer: 0
+                },
+                {
+                    question: "Which word is an adjective?",
+                    options: ["Run", "Beautiful", "Happily", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: She arrived _____ the airport at 9 PM.",
+                    options: ["to", "at", "in", "on"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'versatile'?",
+                    options: ["Limited", "Adaptable", "Fixed", "Rigid"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["Me and my friend went to the movies.", "My friend and I went to the movies.", "My friend and me went to the movies.", "I and my friend went to the movies."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ to the store yesterday.",
+                    options: ["go", "went", "gone", "going"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'happy'?",
+                    options: ["Sad", "Joyful", "Angry", "Tired"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct article?",
+                    options: ["She is a honest person.", "She is an honest person.", "She is the honest person.", "She is honest person."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The children _____ playing in the park.",
+                    options: ["is", "am", "are", "be"],
+                    answer: 2
+                },
+                {
+                    question: "What is the opposite of 'love'?",
+                    options: ["Like", "Hate", "Enjoy", "Appreciate"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a verb?",
+                    options: ["Happiness", "Beautiful", "Run", "Quickly"],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct preposition: I'm good _____ math.",
+                    options: ["at", "in", "on", "with"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'pragmatic'?",
+                    options: ["Idealistic", "Practical", "Theoretical", "Dreamy"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["Me and my friend went to the movies.", "My friend and I went to the movies.", "My friend and me went to the movies.", "I and my friend went to the movies."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ my keys at home this morning.",
+                    options: ["forgot", "forget", "forgotten", "forgetting"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'brave'?",
+                    options: ["Fearful", "Courageous", "Timid", "Shy"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct punctuation?",
+                    options: ["The cat sat on the mat.", "The cat sat on the mat", "The cat sat, on the mat.", "The cat sat on the mat;"],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: She speaks English _____.",
+                    options: ["fluent", "fluently", "fluency", "fluentness"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'expensive'?",
+                    options: ["Costly", "Cheap", "Valuable", "Priceless"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a noun?",
+                    options: ["Run", "Beautiful", "Happiness", "Quickly"],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct preposition: I'm interested _____ learning French.",
+                    options: ["in", "on", "at", "for"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'resilient'?",
+                    options: ["Fragile", "Tough", "Weak", "Delicate"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["She don't have any money.", "She doesn't have any money.", "She hasn't any money.", "She not has any money."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The _____ of the mountain was breathtaking.",
+                    options: ["sight", "view", "scene", "look"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'accurate'?",
+                    options: ["Incorrect", "Precise", "Wrong", "False"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct verb form?",
+                    options: ["I have been to London last year.", "I went to London last year.", "I have gone to London last year.", "I go to London last year."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I need to _____ my homework.",
+                    options: ["do", "does", "did", "done"],
+                    answer: 0
+                },
+                {
+                    question: "What is the opposite of 'always'?",
+                    options: ["Never", "Sometimes", "Often", "Usually"],
+                    answer: 0
+                },
+                {
+                    question: "Which word is an adjective?",
+                    options: ["Run", "Beautiful", "Happily", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: She arrived _____ the airport at 9 PM.",
+                    options: ["to", "at", "in", "on"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'obsolete'?",
+                    options: ["Modern", "Outdated", "Current", "New"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["The team are playing well.", "The team is playing well.", "The team am playing well.", "The team be playing well."],
+                    answer: 1
+                },
+                                {
+                    question: "What is the opposite of 'generous'?",
+                    options: ["Kind", "Stingy", "Friendly", "Polite"],
+                    answer: 1
+                },
+                {
+                    question: "Which of these is a compound noun?",
+                    options: ["Swimming", "Football", "Beautiful", "Happiness"],
+                    answer: 1
+                },
+                {
+                    question: "Select the correct sentence:",
+                    options: ["The team are playing well.", "The team is playing well.", "The team am playing well.", "The team be playing well."],
+                    answer: 1
+                },
+                {
+                    question: "What is the plural of 'child'?",
+                    options: ["Childs", "Children", "Childes", "Childen"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct tag question: She's coming, ______?",
+                    options: ["is she", "isn't she", "does she", "doesn't she"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is spelled correctly?",
+                    options: ["Necessary", "Necesary", "Necesery", "Neccesary"],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct form: If I _____ you, I would study more.",
+                    options: ["am", "was", "were", "be"],
+                    answer: 2
+                },
+                {
+                    question: "What is the meaning of 'benevolent'?",
+                    options: ["Cruel", "Kind", "Selfish", "Stingy"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["I have been to London last year.", "I went to London last year.", "I have gone to London last year.", "I go to London last year."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: She is afraid _____ spiders.",
+                    options: ["from", "of", "with", "at"],
+                    answer: 1
+                },
+                {
+                    question: "What is the past participle of 'eat'?",
+                    options: ["Eated", "Ate", "Eaten", "Eating"],
+                    answer: 2
+                },
+                {
+                    question: "Which is a correct conditional sentence?",
+                    options: ["If it will rain, we will cancel the trip.", "If it rains, we will cancel the trip.", "If it rain, we will cancel the trip.", "If it raining, we will cancel the trip."],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'abundant'?",
+                    options: ["Scarce", "Plentiful", "Limited", "Rare"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The _____ of the mountain was breathtaking.",
+                    options: ["sight", "view", "scene", "look"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence contains a relative clause?",
+                    options: ["I know the man who you met.", "I know the man you met him.", "I know the man which you met.", "I know the man, you met him."],
+                    answer: 0
+                },
+                {
+                    question: "What is the opposite of 'ancient'?",
+                    options: ["Old", "Modern", "Historic", "Classic"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct modal verb: You _____ finish your homework before you go out.",
+                    options: ["must", "can", "may", "would"],
+                    answer: 0
+                },
+                {
+                    question: "Which is the correct passive form?",
+                    options: ["The letter was written by John.", "The letter was wrote by John.", "The letter written by John.", "The letter was writing by John."],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'ephemeral'?",
+                    options: ["Permanent", "Temporary", "Eternal", "Lasting"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: She made a _____ of thanks to everyone who helped her.",
+                    options: ["speech", "talk", "say", "tell"],
+                    answer: 0
+                },
+                {
+                    question: "Which sentence is punctuated correctly?",
+                    options: ["I need to buy: apples, bananas, and oranges.", "I need to buy apples, bananas, and oranges.", "I need to buy apples bananas and oranges.", "I need to buy; apples, bananas, and oranges."],
+                    answer: 1
+                },
+                {
+                    question: "What is the past tense of 'bring'?",
+                    options: ["Brang", "Brought", "Bringed", "Brung"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The weather is _____ today than yesterday.",
+                    options: ["more better", "better", "gooder", "more good"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'vivid'?",
+                    options: ["Dull", "Bright", "Clear", "Fuzzy"],
+                    answer: 2
+                },
+                {
+                    question: "Which sentence uses the correct article?",
+                    options: ["She is a honest person.", "She is an honest person.", "She is the honest person.", "She is honest person."],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'meticulous'?",
+                    options: ["Careless", "Detailed", "Quick", "Simple"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct form: He _____ to the gym every day.",
+                    options: ["go", "goes", "is going", "gone"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'expand'?",
+                    options: ["Grow", "Contract", "Extend", "Increase"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a verb?",
+                    options: ["Happiness", "Beautiful", "Create", "Quickly"],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct preposition: I'm good _____ math.",
+                    options: ["at", "in", "on", "with"],
+                    answer: 0
+                },
+                {
+                    question: "What is the plural of 'mouse' (animal)?",
+                    options: ["Mouses", "Mice", "Meese", "Mouse"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is in the present continuous tense?",
+                    options: ["I work every day.", "I am working right now.", "I worked yesterday.", "I have worked here for years."],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'brave'?",
+                    options: ["Fearful", "Courageous", "Timid", "Shy"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: Please _____ the instructions carefully.",
+                    options: ["follow", "following", "follows", "followed"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'ambiguous'?",
+                    options: ["Clear", "Unclear", "Simple", "Direct"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["She don't have any money.", "She doesn't have any money.", "She hasn't any money.", "She not has any money."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct comparative form: This is the _____ book I've ever read.",
+                    options: ["most interesting", "interestingest", "more interesting", "interestinger"],
+                    answer: 0
+                },
+                {
+                    question: "What is the past participle of 'write'?",
+                    options: ["Wrote", "Written", "Writed", "Write"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is an adverb?",
+                    options: ["Quick", "Quickly", "Quickness", "Quicken"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: She arrived _____ the airport at 9 PM.",
+                    options: ["to", "at", "in", "on"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'victory'?",
+                    options: ["Win", "Success", "Defeat", "Triumph"],
+                    answer: 2
+                },
+                {
+                    question: "Which sentence uses 'their' correctly?",
+                    options: ["Their going to the party.", "There going to the party.", "They're going to the party.", "They are going to the party."],
+                    answer: 3
+                },
+                {
+                    question: "What is the synonym of 'famous'?",
+                    options: ["Unknown", "Well-known", "Infamous", "Obscure"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ my keys at home this morning.",
+                    options: ["forgot", "forget", "forgotten", "forgetting"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'diligent'?",
+                    options: ["Lazy", "Hardworking", "Careless", "Slow"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is in the future tense?",
+                    options: ["I am going to the store.", "I will go to the store tomorrow.", "I went to the store yesterday.", "I have gone to the store."],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The movie was so _____ that I fell asleep.",
+                    options: ["exciting", "boring", "interesting", "funny"],
+                    answer: 1
+                },
+                {
+                    question: "What is the plural of 'knife'?",
+                    options: ["Knifes", "Knives", "Knife", "Kniven"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a conjunction?",
+                    options: ["And", "Happy", "Quickly", "Table"],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct preposition: I'm interested _____ learning Spanish.",
+                    options: ["in", "on", "at", "for"],
+                    answer: 0
+                },
+                {
+                    question: "What is the opposite of 'innocent'?",
+                    options: ["Guilty", "Pure", "Naive", "Blameless"],
+                    answer: 0
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["The data shows that the theory is correct.", "The data show that the theory is correct.", "The data showing that the theory is correct.", "The data have showing that the theory is correct."],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'enormous'?",
+                    options: ["Tiny", "Huge", "Small", "Little"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct form: She _____ tennis since she was a child.",
+                    options: ["plays", "is playing", "has played", "played"],
+                    answer: 2
+                },
+                {
+                    question: "What is the past tense of 'sing'?",
+                    options: ["Singed", "Sang", "Sung", "Sing"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is an adjective?",
+                    options: ["Run", "Beautiful", "Happily", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I dreamt _____ you last night.",
+                    options: ["for", "about", "with", "at"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'versatile'?",
+                    options: ["Limited", "Adaptable", "Fixed", "Rigid"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses 'its' correctly?",
+                    options: ["Its a beautiful day.", "It's a beautiful day.", "The dog wagged it's tail.", "The company increased its profits."],
+                    answer: 3
+                },
+                {
+                    question: "What is the opposite of 'deep'?",
+                    options: ["Shallow", "High", "Long", "Wide"],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: I can't _____ the answer to this question.",
+                    options: ["find", "found", "finding", "finds"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'accurate'?",
+                    options: ["Incorrect", "Precise", "Wrong", "False"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is in the present perfect tense?",
+                    options: ["I eat breakfast every day.", "I am eating breakfast.", "I have eaten breakfast.", "I ate breakfast."],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct word: She speaks English _____.",
+                    options: ["fluent", "fluently", "fluency", "fluentness"],
+                    answer: 1
+                },
+                {
+                    question: "What is the plural of 'cactus'?",
+                    options: ["Cactuses", "Cacti", "Cactus", "Cactusses"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a preposition?",
+                    options: ["Run", "Under", "Happy", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I'm proud _____ my son's achievements.",
+                    options: ["for", "of", "with", "at"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'flexible'?",
+                    options: ["Stiff", "Bendable", "Pliable", "Supple"],
+                    answer: 0
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["Me and my friend went to the movies.", "My friend and I went to the movies.", "My friend and me went to the movies.", "I and my friend went to the movies."],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'brief'?",
+                    options: ["Long", "Short", "Detailed", "Extended"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct form: By next year, I _____ here for five years.",
+                    options: ["will work", "will have worked", "work", "am working"],
+                    answer: 1
+                },
+                {
+                    question: "What is the past participle of 'swim'?",
+                    options: ["Swam", "Swum", "Swimmed", "Swim"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a pronoun?",
+                    options: ["Run", "He", "Beautiful", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I apologized _____ being late.",
+                    options: ["for", "about", "with", "at"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'obsolete'?",
+                    options: ["Modern", "Outdated", "Current", "New"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses 'whom' correctly?",
+                    options: ["Whom is coming to the party?", "To whom did you give the book?", "Whom did this?", "Whom is responsible?"],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'wealthy'?",
+                    options: ["Rich", "Poor", "Affluent", "Prosperous"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: The teacher asked us to _____ quietly during the exam.",
+                    options: ["work", "working", "works", "worked"],
+                    answer: 0
+                },
+                {
+                    question: "What is the synonym of 'essential'?",
+                    options: ["Optional", "Necessary", "Extra", "Additional"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is in the past continuous tense?",
+                    options: ["I was watching TV when the phone rang.", "I watched TV yesterday.", "I have watched TV.", "I watch TV every day."],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: This is _____ interesting book.",
+                    options: ["a", "an", "the", "no article"],
+                    answer: 1
+                },
+                {
+                    question: "What is the plural of 'analysis'?",
+                    options: ["Analysises", "Analyses", "Analysis", "Analysises"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is an interjection?",
+                    options: ["Run", "Wow", "Beautiful", "Quickly"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct preposition: I'm worried _____ my exam results.",
+                    options: ["for", "about", "with", "at"],
+                    answer: 1
+                },
+                {
+                    question: "What is the meaning of 'pragmatic'?",
+                    options: ["Idealistic", "Practical", "Theoretical", "Dreamy"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence is correct?",
+                    options: ["The staff is happy with their new manager.", "The staff are happy with their new manager.", "The staff am happy with their new manager.", "The staff be happy with their new manager."],
+                    answer: 1
+                },
+                {
+                    question: "What is the opposite of 'conceal'?",
+                    options: ["Hide", "Reveal", "Cover", "Bury"],
+                    answer: 1
+                },
+                {
+                    question: "Choose the correct word: I _____ to the music when you called.",
+                    options: ["listened", "was listening", "am listening", "listen"],
+                    answer: 1
+                },
+                {
+                    question: "What is the synonym of 'vibrant'?",
+                    options: ["Dull", "Lively", "Boring", "Tired"],
+                    answer: 1
+                },
+                {
+                    question: "Which sentence uses the correct verb tense?",
+                    options: ["If I had known, I would have come earlier.", "If I would have known, I would have come earlier.", "If I had knew, I would have come earlier.", "If I known, I would have come earlier."],
+                    answer: 0
+                },
+                {
+                    question: "Choose the correct word: She's the _____ girl in the class.",
+                    options: ["taller", "tallest", "most tall", "more taller"],
+                    answer: 1
+                },
+                {
+                    question: "What is the past tense of 'fly'?",
+                    options: ["Flied", "Flew", "Flown", "Flyed"],
+                    answer: 1
+                },
+                {
+                    question: "Which word is a noun?",
+                    options: ["Run", "Beautiful", "Happiness", "Quickly"],
+                    answer: 2
+                },
+                {
+                    question: "Choose the correct preposition: I'm allergic _____ cats.",
+                    options: ["to", "for", "with", "at"],
+                    answer: 0
+                },
+                {
+                    question: "What is the meaning of 'resilient'?",
+                    options: ["Fragile", "Tough", "Weak", "Delicate"],
+                    answer: 1
+                }
+            ];
+            
+            // متغيرات التطبيق
+            let currentQuestions = [];
+            let currentQuestionIndex = 0;
+            let userAnswers = [];
+            let score = 0;
+            let timeLeft = 100;
+            let timerInterval;
+            
+            // تهيئة التطبيق
+            function init() {
+                // اختيار 25 سؤال عشوائي من بنك الأسئلة
+                currentQuestions = getRandomQuestions(25, questionBank);
+                userAnswers = new Array(currentQuestions.length).fill(-1);
+                
+                // إعادة تعيين واجهة المستخدم
+                introElement.style.display = 'block';
+                quizContainer.style.display = 'none';
+                resultsElement.style.display = 'none';
+                timeUpMessage.style.display = 'none';
+                
+                // إعادة تعيين المتغيرات
+                currentQuestionIndex = 0;
+                score = 0;
+                timeLeft = 100;
+                clearInterval(timerInterval);
+            }
+            
+            // بدء الاختبار
+            startBtn.addEventListener('click', startQuiz);
+            
+            function startQuiz() {
+                introElement.style.display = 'none';
+                quizContainer.style.display = 'block';
+                
+                displayQuestion();
+                startTimer();
+            }
+            
+            // عرض السؤال الحالي
+            function displayQuestion() {
+                const question = currentQuestions[currentQuestionIndex];
+                
+                questionElement.textContent = question.question;
+                optionsElement.innerHTML = '';
+                
+                // عرض الخيارات
+                question.options.forEach((option, index) => {
+                    const optionElement = document.createElement('div');
+                    optionElement.classList.add('option');
+                    if (userAnswers[currentQuestionIndex] === index) {
+                        optionElement.classList.add('selected');
+                    }
+                    
+                    const optionLetter = document.createElement('div');
+                    optionLetter.classList.add('option-letter');
+                    optionLetter.textContent = String.fromCharCode(65 + index); // A, B, C, D
+                    
+                    const optionText = document.createElement('div');
+                    optionText.textContent = option;
+                    
+                    optionElement.appendChild(optionLetter);
+                    optionElement.appendChild(optionText);
+                    
+                    optionElement.addEventListener('click', () => selectOption(index));
+                    optionsElement.appendChild(optionElement);
+                });
+                
+                // تحديث تقدم الاختبار
+                currentQuestionElement.textContent = currentQuestionIndex + 1;
+                progressTextElement.textContent = `السؤال ${currentQuestionIndex + 1} من ${currentQuestions.length}`;
+                const progressPercent = ((currentQuestionIndex + 1) / currentQuestions.length) * 100;
+                progressElement.style.width = `${progressPercent}%`;
+                percentTextElement.textContent = `${Math.round(progressPercent)}%`;
+                
+                // إظهار/إخفاء أزرار التنقل
+                prevBtn.style.display = currentQuestionIndex === 0 ? 'none' : 'block';
+                nextBtn.style.display = currentQuestionIndex === currentQuestions.length - 1 ? 'none' : 'block';
+                submitBtn.style.display = currentQuestionIndex === currentQuestions.length - 1 ? 'block' : 'none';
+            }
+            
+            // اختيار إجابة
+            function selectOption(optionIndex) {
+                userAnswers[currentQuestionIndex] = optionIndex;
+                
+                // تحديث مظهر الخيارات
+                const options = optionsElement.querySelectorAll('.option');
+                options.forEach((option, index) => {
+                    if (index === optionIndex) {
+                        option.classList.add('selected');
+                    } else {
+                        option.classList.remove('selected');
+                    }
+                });
+            }
+            
+            // التنقل بين الأسئلة
+            prevBtn.addEventListener('click', () => {
+                if (currentQuestionIndex > 0) {
+                    currentQuestionIndex--;
+                    displayQuestion();
+                }
+            });
+            
+            nextBtn.addEventListener('click', () => {
+                if (currentQuestionIndex < currentQuestions.length - 1) {
+                    currentQuestionIndex++;
+                    displayQuestion();
+                }
+            });
+            
+            // تقديم الإجابات
+            submitBtn.addEventListener('click', submitAnswers);
+            
+            function submitAnswers() {
+                clearInterval(timerInterval);
+                calculateScore();
+                showResults();
+            }
+            
+            // حساب النتيجة
+            function calculateScore() {
+                score = 0;
+                currentQuestions.forEach((question, index) => {
+                    if (userAnswers[index] === question.answer) {
+                        score++;
+                    }
+                });
+            }
+            
+            // عرض النتائج
+            function showResults() {
+                quizContainer.style.display = 'none';
+                resultsElement.style.display = 'block';
+                
+                const scorePercent = Math.round((score / currentQuestions.length) * 100);
+                scoreTextElement.textContent = `${score}/${currentQuestions.length}`;
+                
+                // تحديث دائرة النتيجة
+                const scoreCircle = document.querySelector('.score-circle');
+                scoreCircle.style.background = `conic-gradient(var(--secondary) ${scorePercent}%, var(--primary) 0%)`;
+                
+                // تحديد المستوى بناء على النسبة
+                let level, feedback;
+                if (scorePercent >= 90) {
+                    level = "ممتاز!";
+                    feedback = "مستواك في اللغة الإنجليزية ممتاز. يمكنك التواصل بطلاقة وفهم النصوص المعقدة.";
+                } else if (scorePercent >= 70) {
+                    level = "جيد جداً";
+                    feedback = "مستواك في اللغة الإنجليزية جيد جداً. لديك فهم جيد للقواعد والمفردات ولكن يمكنك تحسينه أكثر.";
+                } else if (scorePercent >= 50) {
+                    level = "متوسط";
+                    feedback = "مستواك في اللغة الإنجليزية متوسط. تحتاج إلى مزيد من الممارسة لتحسين مهاراتك.";
+                } else {
+                    level = "يحتاج تحسين";
+                    feedback = "مستواك في اللغة الإنجليزية يحتاج إلى تحسين. ننصحك بممارسة اللغة الانجليزية اكثر  وتعلم القواعد الأساسية.";
+                }
+                
+                levelElement.textContent = level;
+                feedbackElement.textContent = feedback;
+            }
+            
+            // إعادة الاختبار
+            restartBtn.addEventListener('click', () => {
+                init();
+            });
+            
+            // المؤقت
+            function startTimer() {
+                timerElement.textContent = timeLeft;
+                
+                timerInterval = setInterval(() => {
+                    timeLeft--;
+                    timerElement.textContent = timeLeft;
+                    
+                    if (timeLeft <= 0) {
+                        clearInterval(timerInterval);
+                        timeUpMessage.style.display = 'block';
+                        
+                        // اهتزاز المؤقت عند انتهاء الوقت
+                        timerContainer.style.animation = 'shake 0.5s ease-in-out 3';
+                        
+                        // تقديم الإجابات تلقائياً بعد 3 ثوان
+                        setTimeout(() => {
+                            submitAnswers();
+                        }, 3000);
+                    } else if (timeLeft <= 10) {
+                        // تغيير لون المؤقت عندما يكون الوقت قليلاً
+                        timerContainer.style.background = 'var(--danger)';
+                        timerContainer.style.animation = 'pulse 1s infinite';
+                    }
+                }, 1000);
+            }
+            
+            // الحصول على أسئلة عشوائية
+            function getRandomQuestions(num, questions) {
+                const shuffled = [...questions].sort(() => 0.5 - Math.random());
+                return shuffled.slice(0, num);
+            }
+            
+            // تهيئة التطبيق عند التحميل
+            init();
+            
+            // إضافة أنيميشن للمؤقت
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes pulse {
+                    0% { transform: scale(1); }
+                    50% { transform: scale(1.05); }
+                    100% { transform: scale(1); }
+                }
+                
+                @keyframes shake {
+                    0% { transform: translateX(0); }
+                    25% { transform: translateX(-5px); }
+                    50% { transform: translateX(5px); }
+                    75% { transform: translateX(-5px); }
+                    100% { transform: translateX(0); }
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
